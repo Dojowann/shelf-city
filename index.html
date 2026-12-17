@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>SHELF City · Atria 3.1 · Solo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#383631;color:white;font:14px Arial,sans-serif;user-select:none;overflow:hidden}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}body:after{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#17161066,transparent 20%,transparent 76%,#15130e70)}
+header,footer,nav,#tips,#pad{position:fixed;display:flex;align-items:center;z-index:2;gap:10px}header{left:32px;top:28px;font:30px Georgia;letter-spacing:7px;text-shadow:0 1px 8px #4337}svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}header svg{width:40px;height:40px}
+button,footer,#pad{color:white;background:#211f1ccc;backdrop-filter:none;border:1px solid #ffffff45;border-radius:40px}button{display:flex;align-items:center;justify-content:center;gap:10px;font:500 14px Arial;cursor:pointer;height:46px;min-width:46px;transition:.2s}button:hover{background:#544e42}nav{top:26px;right:30px}#directory{padding:0 19px}footer{bottom:32px;left:50%;transform:translateX(-50%);padding:5px}footer button,#pad button{background:transparent;border:none;backdrop-filter:none}footer button:hover,#pad button:active{background:#fff2}#place{min-width:158px;font-size:16px}#place svg{color:#f3cf93}
+#tips{bottom:48px;left:32px;font-size:13px;text-shadow:0 1px 5px #000}kbd{font:11px Arial;border:1px solid #fffa;padding:4px;border-radius:4px}dialog{color:#28251f;background:#fcf9f3;border:none;width:min(390px,92vw);padding:26px;border-radius:22px}dialog::backdrop{background:#19171165;backdrop-filter:blur(5px)}h2{margin:6px 0 24px;font:32px Georgia}dialog button{width:100%;justify-content:space-between;background:none;border:none;border-top:1px solid #ddd6ca;color:inherit;border-radius:0;height:56px}dialog button:hover{background:#ece7dc}#close{float:right;width:38px;min-width:38px;height:38px;border:none;border-radius:50%;justify-content:center;font-size:24px}small{letter-spacing:1px;color:#826843}#pad{display:none}#status{position:absolute;top:45%;width:100%;text-align:center}
+@media(max-width:980px){#tips{display:none}}@media(pointer:coarse){#pad{display:flex;bottom:100px;left:14px;flex-direction:column;gap:0}}@media(max-width:620px){header{left:14px;top:18px;font-size:21px;letter-spacing:4px;gap:6px}header svg{width:30px}nav{right:14px;top:16px;gap:5px}nav button{min-width:40px;height:40px}#directory{padding:0}#directory span{display:none}footer{bottom:18px}}
+#action{position:fixed;z-index:3;bottom:106px;left:50%;transform:translateX(-50%);padding:0 22px;white-space:nowrap;background:#fff5dc;color:#302419;font-weight:600;box-shadow:0 5px 24px #0003}#action[hidden]{display:none}dialog{max-height:80dvh;overflow:auto}#place{white-space:nowrap}
+@media(max-width:620px){#action{bottom:92px;font-size:13px}}
+#media{padding:0;background:#070b21;color:white;width:min(760px,94vw);max-height:94dvh;border:1px solid #73f8fb55;overflow:hidden}
+#media canvas{width:100%;max-height:66dvh;object-fit:contain;cursor:crosshair}
+#media div{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;gap:12px}
+#media button{color:#bffaff;width:auto;padding:0 14px;border:1px solid #ffffff40;border-radius:24px;height:36px}
+#media b{letter-spacing:2px}#media small{color:#d4e4fa;font-size:12px;letter-spacing:0}
+#media button:hover{background:#414870}
+@media(max-width:600px){#media div{flex-wrap:wrap}#action{bottom:95px}}
+
+header{font:950 29px/1 Arial,sans-serif;letter-spacing:-1.8px;gap:8px;top:33px}header span{font:600 11px Arial;letter-spacing:3px;margin-top:5px}#phone{position:fixed;z-index:4;right:30px;bottom:36px;background:#1749ed;color:white;border:1px solid #7398ff;padding:0 21px;font-weight:600;height:49px;box-shadow:0 4px 16px #0002}
+#action{background:#faf9f6;color:#202126;border:0}#status{z-index:12}
+#hotspots{pointer-events:none;position:fixed;inset:0;z-index:1}#hotspots button{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);height:32px;font-size:12px;white-space:nowrap;padding:0 12px;color:#fff;background:#101217d9;box-shadow:0 3px 12px #0003}#hotspots button:before{content:'';background:#5382ff;border:2px solid white;border-radius:50%;height:7px;width:7px}
+dialog{background:#f8f8f5;color:#18191d}dialog h2{font:600 28px Arial;letter-spacing:-1px}dialog small{color:#3154bd}#sheet{width:min(430px,96vw);border-radius:25px;padding:20px 22px;max-height:91dvh;user-select:text}
+#sheet h2{margin:18px 0 5px;font-size:31px}#sheet h3{margin:21px 0 7px;font-size:14px}
+#sheet p{color:#60646e;line-height:1.55;font-size:14px;margin:6px 0 16px}#sheet .bar,#sheet .row{display:flex;gap:8px;align-items:center;justify-content:space-between}#sheet .bar{padding-bottom:10px;border-bottom:1px solid #ddd}
+#sheet .bar button{height:32px;min-width:32px;width:auto;border:none;border-radius:22px;justify-content:center;font-size:19px}#sheet button{height:auto;min-height:40px;padding:12px 6px;text-align:left;line-height:1.4}#sheet .row button{justify-content:center;border-radius:13px;background:#e8eaf0;border:none;margin:5px 0}
+#sheet .cta,#sheet button.cta{border-radius:13px;background:#1849ed;color:white;border:0;justify-content:center;margin:9px 0;font-weight:600}#sheet .cta:hover,#phone:hover{background:#1138af}
+#sheet .row button:hover{filter:brightness(.95)}#sheet .sub{font-size:12px;color:#666d75}#sheet label{display:block;margin:12px 0 3px;color:#434957}#sheet select,#sheet input{width:100%;font:16px Arial;border:1px solid #cdcfd5;border-radius:11px;padding:11px;background:white;color:#151821}
+#sheet .chip{width:39px;height:39px;display:grid;place-items:center;color:white;border-radius:12px;font-weight:bold;flex:none}#sheet .title{flex:1}#sheet small{font:bold 10px Arial;letter-spacing:1px;text-transform:uppercase}#sheet a{color:#1642be}#sheet .look{background:linear-gradient(140deg,#f0f1ee,#dddeda);border-radius:16px;margin-top:14px;overflow:hidden;height:186px}#sheet .look svg{height:100%;width:100%;stroke:none}#sheet .bar button{min-height:32px;padding:2px 8px}#sheet .bar b{letter-spacing:-.6px}#sheet .notice{padding:12px;border-radius:12px;background:#e2ebff;color:#173993}
+@media(max-width:760px){#phone{bottom:89px;right:12px;padding:0;min-width:44px;height:44px;font-size:0;gap:0}#action{font-size:12px;bottom:94px;max-width:62vw;padding:0 12px}header{left:14px;top:25px;font-size:21px}header span{font-size:9px}#pad{bottom:150px}footer{bottom:17px}#hotspots button{font-size:11px}}
+#inspect canvas{width:100%;height:100%;object-fit:contain}#sheet .look{height:clamp(140px,24vh,212px)}#sheet .bar button:first-child:before{content:""}#page button{touch-action:manipulation}
+
+#perspective{padding:0 15px}#sheet .notice{line-height:1.45}
+nav button,footer,#pad{background:#151a22cf;box-shadow:0 5px 22px #0a101b25}
+header{letter-spacing:-1.45px;text-shadow:0 2px 14px #17233377}#tips{font-size:12px;text-shadow:0 2px 6px #101827}
+#place svg{color:#a8c8ff}#status{font:14px Arial;letter-spacing:2px}body{background:#0b1321}
+@media(max-width:850px){#perspective span{display:none}#perspective{padding:0}}
+@media(max-width:370px){#full{display:none}}
+#quality{position:fixed;z-index:5;left:32px;top:73px;padding:0 12px;height:29px;font-size:12px;gap:6px}#quality:before{content:'Graphics';opacity:.78} @media(max-width:760px){#quality{left:14px;top:64px}}
+</style><link rel="stylesheet" href="./world.css">
+<div id="status"><b>SHELF</b> &nbsp; CITY &nbsp; / &nbsp; Opening Atria…</div>
+<header>SHELF<span>CITY</span></header><button id="quality" aria-label="Switch graphics quality">Auto</button>
+<button id="phone"><svg viewBox="0 0 24 24"><path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 0 1 8 0v4"/></svg>My Shelf</button>
+<nav><button id="perspective" aria-label="Toggle first and third person" aria-pressed="true" title="Switch perspective (V)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6 19c0-7 12-7 12 0M7 3H3v4m14-4h4v4M3 17v4h4m14-4v4h-4"/></svg><span>Third person</span></button><button id="directory" aria-label="Directory"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span>Directory</span></button><button id="light" title="Switch lighting"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button><button id="full" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></nav>
+<div id="tips"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>Drag to look　<kbd>W A S D</kbd> Move　<kbd>V</kbd> View</div>
+<footer><button id="prev" title="Previous viewpoint"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="place"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Atria Plaza</span></button><button id="next" title="Next viewpoint"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></footer>
+<div id="pad"><button aria-label="Walk forward">▲</button><button aria-label="Walk backward">▼</button></div>
+<button id="action" hidden></button><dialog><button id="close" aria-label="Close">×</button><h2>Directory</h2></dialog>
+<dialog id="media"><div><b>STAR DRIFT</b><button id="exitGame">Exit arcade ×</button></div><canvas width="720" height="460" id="game"></canvas><div><small>Drag or use arrow keys. Collect stars and dodge rocks.</small><button id="replay">Restart</button></div></dialog>
+
+<dialog id="sheet" aria-label="SHELF City"><div id="page"></div></dialog>
+<div id="hotspots"></div>
+<button id="identity">Avatar Studio</button><button id="presence" title="Live visitors">Solo</button>
+<button id="danceSet" hidden>Change dance</button>
+<dialog id="worldPanel"><button aria-label="Close" id="worldClose">×</button><div id="worldContent"></div></dialog>
+<script type="module">
+import('./city.js').catch(e=>{let a=document.querySelector('#status');a.style.display='block';a.textContent='SHELF City needs WebGL 2. '+e.message;console.error(e)})
+</script></body></html>
